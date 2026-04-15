@@ -4,6 +4,7 @@ from crewai.agents.agent_builder.base_agent import BaseAgent
 from typing import List
 
 from apply4job.tools.resume_tools import ResumeReadTool, ResumeWriteTool, CoverLetterWriteTool
+from apply4job.utils.config_loader import get_model
 
 
 @CrewBase
@@ -21,6 +22,7 @@ class ResumeCrew:
         return Agent(
             config=self.agents_config["resume_analyst"],  # type: ignore[index]
             tools=[ResumeReadTool()],
+            llm=get_model(),
             verbose=True,
         )
 
@@ -29,6 +31,7 @@ class ResumeCrew:
         return Agent(
             config=self.agents_config["resume_writer"],  # type: ignore[index]
             tools=[ResumeReadTool(), ResumeWriteTool()],
+            llm=get_model(),
             verbose=True,
         )
 
@@ -37,6 +40,7 @@ class ResumeCrew:
         return Agent(
             config=self.agents_config["cover_letter_writer"],  # type: ignore[index]
             tools=[CoverLetterWriteTool()],
+            llm=get_model(),
             verbose=True,
         )
 

@@ -25,6 +25,7 @@ preferences:
   language: "zh+en"  # zh / en / zh+en
   max_applications_per_run: 10
   dry_run: true  # true = 只生成简历不投递
+  model: "gpt-4o-mini"  # LLM model: gpt-4o-mini, gpt-4o, claude-3-5-sonnet, etc.
 
 email:
   smtp_server: "smtp.gmail.com"

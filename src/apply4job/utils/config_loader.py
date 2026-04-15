@@ -32,6 +32,12 @@ def load_config() -> dict:
     return config
 
 
+def get_model() -> str:
+    """Get the LLM model name from config, default gpt-4o-mini."""
+    config = load_config()
+    return config.get("preferences", {}).get("model", "gpt-4o-mini")
+
+
 def load_resume(language: str = "zh") -> Resume:
     resume_path = DATA_DIR / f"resume_{language}.yaml"
     with open(resume_path, "r", encoding="utf-8") as f:

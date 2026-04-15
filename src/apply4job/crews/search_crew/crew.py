@@ -4,6 +4,7 @@ from crewai.agents.agent_builder.base_agent import BaseAgent
 from typing import List
 
 from apply4job.tools.search_tools import JobSearchTool
+from apply4job.utils.config_loader import get_model
 
 
 @CrewBase
@@ -21,6 +22,7 @@ class SearchCrew:
         return Agent(
             config=self.agents_config["job_searcher"],  # type: ignore[index]
             tools=[JobSearchTool()],
+            llm=get_model(),
             verbose=True,
         )
 
@@ -28,6 +30,7 @@ class SearchCrew:
     def jd_analyzer(self) -> Agent:
         return Agent(
             config=self.agents_config["jd_analyzer"],  # type: ignore[index]
+            llm=get_model(),
             verbose=True,
         )
 

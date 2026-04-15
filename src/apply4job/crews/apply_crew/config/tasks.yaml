@@ -18,8 +18,8 @@ plan_application_task:
        - Otherwise -> report "MANUAL: apply via {job_url}"
     4. Report the planned action
   expected_output: >
-    A decision: either "SKIP: already applied", "EMAIL: send to {email}",
-    or "MANUAL: apply via {url}". Include the job_id for reference.
+    A decision: either "SKIP: already applied", "EMAIL: send to the contact email",
+    or "MANUAL: apply via the job URL". Include the job_id for reference.
   agent: application_strategist
 
 execute_application_task:
@@ -46,6 +46,6 @@ execute_application_task:
     Job ID: {job_id}
     Job URL: {job_url}
   expected_output: >
-    A status report: "APPLIED via email to {email}", "RECORDED for manual application",
+    A status report: "APPLIED via email", "RECORDED for manual application",
     or "SKIPPED: already applied". Include job_id and company.
   agent: applicant

@@ -5,6 +5,7 @@ from typing import List
 
 from apply4job.tools.apply_tools import EmailApplyTool
 from apply4job.tools.db_tools import RecordApplicationTool, CheckDuplicateTool, ListApplicationsTool
+from apply4job.utils.config_loader import get_model
 
 
 @CrewBase
@@ -22,6 +23,7 @@ class ApplyCrew:
         return Agent(
             config=self.agents_config["application_strategist"],  # type: ignore[index]
             tools=[CheckDuplicateTool(), ListApplicationsTool()],
+            llm=get_model(),
             verbose=True,
         )
 
@@ -30,6 +32,7 @@ class ApplyCrew:
         return Agent(
             config=self.agents_config["applicant"],  # type: ignore[index]
             tools=[EmailApplyTool(), RecordApplicationTool()],
+            llm=get_model(),
             verbose=True,
         )
 
