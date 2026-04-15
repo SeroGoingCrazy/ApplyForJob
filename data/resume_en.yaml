@@ -1,0 +1,51 @@
+name: "San Zhang"
+email: "zhangsan@gmail.com"
+phone: "+86-13800000000"
+linkedin: "https://linkedin.com/in/zhangsan"
+website: ""
+language: "en"
+summary: "Backend engineer with 3 years of experience in Python/Go microservices architecture and distributed systems design."
+
+sections:
+  - section_name: "education"
+    items:
+      - title: "B.S. in Computer Science"
+        organization: "Shanghai Jiao Tong University"
+        date_range: "Sep 2017 - Jun 2021"
+        details:
+          - "GPA: 3.7/4.0"
+          - "Relevant Coursework: Data Structures, OS, Computer Networks, Database Systems"
+
+  - section_name: "experience"
+    items:
+      - title: "Backend Engineer"
+        organization: "Tech Company"
+        date_range: "Jul 2021 - Present"
+        details:
+          - "Developed core microservices handling 1M+ daily requests"
+          - "Rebuilt legacy system with Python/FastAPI, reducing API latency by 60%"
+          - "Designed distributed task scheduling system supporting 100K concurrent jobs"
+      - title: "Backend Engineering Intern"
+        organization: "Internet Company"
+        date_range: "Jun 2020 - Dec 2020"
+        details:
+          - "Contributed to e-commerce backend using Django + PostgreSQL"
+          - "Improved test coverage from 45% to 85% with comprehensive unit tests"
+
+  - section_name: "skills"
+    raw_items:
+      - "Languages: Python, Go, JavaScript/TypeScript"
+      - "Frameworks: FastAPI, Django, Gin, React"
+      - "Databases: PostgreSQL, MySQL, Redis, MongoDB"
+      - "Tools: Docker, Kubernetes, CI/CD, Git"
+      - "Other: Distributed Systems, Message Queues (Kafka/RabbitMQ), RESTful API"
+
+  - section_name: "projects"
+    items:
+      - title: "Distributed Task Scheduler"
+        organization: "Personal Project"
+        date_range: "2023"
+        details:
+          - "Celery + Redis based distributed task scheduling system"
+          - "Supports cron jobs, task dependencies, and failure retry"
+          - "200+ GitHub Stars"

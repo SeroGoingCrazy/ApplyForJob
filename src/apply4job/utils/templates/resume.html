@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<style>
+  body { font-family: "Helvetica Neue", Arial, "PingFang SC", sans-serif; margin: 40px 60px; color: #333; font-size: 14px; line-height: 1.6; }
+  h1 { text-align: center; margin-bottom: 5px; font-size: 24px; }
+  .contact { text-align: center; color: #666; margin-bottom: 20px; }
+  .contact a { color: #0066cc; text-decoration: none; }
+  h2 { border-bottom: 2px solid #333; padding-bottom: 4px; margin-top: 20px; font-size: 16px; text-transform: uppercase; }
+  .summary { margin-bottom: 15px; }
+  .item-header { display: flex; justify-content: space-between; margin-bottom: 2px; }
+  .item-title { font-weight: bold; }
+  .item-org { color: #555; }
+  .item-date { color: #888; white-space: nowrap; }
+  ul { margin: 4px 0 12px 20px; padding: 0; }
+  li { margin-bottom: 2px; }
+</style>
+</head>
+<body>
+  <h1>{{ name }}</h1>
+  <div class="contact">
+    {% if email %}{{ email }}{% endif %}
+    {% if phone %} | {{ phone }}{% endif %}
+    {% if linkedin %} | <a href="{{ linkedin }}">LinkedIn</a>{% endif %}
+    {% if website %} | <a href="{{ website }}">{{ website }}</a>{% endif %}
+  </div>
+
+  {% if summary %}
+  <h2>Summary</h2>
+  <div class="summary">{{ summary }}</div>
+  {% endif %}
+
+  {% for section in sections %}
+  <h2>{{ section.section_name | replace("_", " ") | title }}</h2>
+  {% for item in section.items %}
+  <div class="item-header">
+    <span><span class="item-title">{{ item.title }}</span>{% if item.organization %} <span class="item-org">| {{ item.organization }}</span>{% endif %}</span>
+    {% if item.date_range %}<span class="item-date">{{ item.date_range }}</span>{% endif %}
+  </div>
+  {% if item.details %}
+  <ul>
+    {% for detail in item.details %}<li>{{ detail }}</li>{% endfor %}
+  </ul>
+  {% endif %}
+  {% endfor %}
+  {% if section.raw_items %}
+  <ul>
+    {% for item in section.raw_items %}<li>{{ item }}</li>{% endfor %}
+  </ul>
+  {% endif %}
+  {% endfor %}
+</body>
+</html>

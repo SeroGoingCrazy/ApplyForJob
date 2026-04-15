@@ -1,0 +1,51 @@
+name: "张三"
+email: "zhangsan@gmail.com"
+phone: "+86-13800000000"
+linkedin: "https://linkedin.com/in/zhangsan"
+website: ""
+language: "zh"
+summary: "3年后端开发经验，擅长 Python/Go 微服务架构，熟悉分布式系统设计。"
+
+sections:
+  - section_name: "education"
+    items:
+      - title: "计算机科学与技术 学士"
+        organization: "上海交通大学"
+        date_range: "2017-09 ~ 2021-06"
+        details:
+          - "GPA: 3.7/4.0"
+          - "相关课程：数据结构、操作系统、计算机网络、数据库系统"
+
+  - section_name: "experience"
+    items:
+      - title: "后端开发工程师"
+        organization: "某科技公司"
+        date_range: "2021-07 ~ 至今"
+        details:
+          - "负责核心交易系统微服务开发，日均处理 100 万+ 请求"
+          - "使用 Python/FastAPI 重构旧系统，接口响应时间降低 60%"
+          - "设计并实现分布式任务调度系统，支持 10 万级并发任务"
+      - title: "后端开发实习生"
+        organization: "某互联网公司"
+        date_range: "2020-06 ~ 2020-12"
+        details:
+          - "参与电商平台后端开发，使用 Django + PostgreSQL"
+          - "编写单元测试，代码覆盖率从 45% 提升至 85%"
+
+  - section_name: "skills"
+    raw_items:
+      - "编程语言: Python, Go, JavaScript/TypeScript"
+      - "框架: FastAPI, Django, Gin, React"
+      - "数据库: PostgreSQL, MySQL, Redis, MongoDB"
+      - "工具: Docker, Kubernetes, CI/CD, Git"
+      - "其他: 分布式系统, 消息队列(Kafka/RabbitMQ), RESTful API"
+
+  - section_name: "projects"
+    items:
+      - title: "分布式任务调度平台"
+        organization: "个人项目"
+        date_range: "2023"
+        details:
+          - "基于 Celery + Redis 的分布式任务调度系统"
+          - "支持定时任务、依赖任务、失败重试等功能"
+          - "GitHub Stars 200+"

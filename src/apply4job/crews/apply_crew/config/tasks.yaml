@@ -1,0 +1,51 @@
+plan_application_task:
+  description: >
+    Plan the application for this job:
+
+    Job Title: {job_title}
+    Company: {job_company}
+    Job URL: {job_url}
+    Job ID: {job_id}
+    Contact Email: {contact_email}
+    Resume Path: {resume_path}
+    Cover Letter Path: {cover_letter_path}
+
+    Steps:
+    1. Use check_duplicate_application to verify we haven't applied already
+    2. If duplicate, skip and report "SKIP: already applied"
+    3. If not duplicate, determine the application method:
+       - If contact_email is available -> use email
+       - Otherwise -> report "MANUAL: apply via {job_url}"
+    4. Report the planned action
+  expected_output: >
+    A decision: either "SKIP: already applied", "EMAIL: send to {email}",
+    or "MANUAL: apply via {url}". Include the job_id for reference.
+  agent: application_strategist
+
+execute_application_task:
+  description: >
+    Execute the application based on the plan from the previous step.
+
+    If the plan says EMAIL:
+    1. Compose a professional application email
+       - Subject: "Application for {job_title} - {candidate_name}"
+       - Body: Brief introduction referencing the role, 2-3 key qualifications, closing
+    2. Use send_application_email tool with the resume and cover letter attached
+    3. Use record_application tool to log the application
+
+    If the plan says MANUAL:
+    1. Record the application with method="manual" and notes about the URL
+    2. Report that manual application is needed
+
+    If the plan says SKIP:
+    1. Do nothing, just report the skip
+
+    Candidate Name: {candidate_name}
+    Job Title: {job_title}
+    Company: {job_company}
+    Job ID: {job_id}
+    Job URL: {job_url}
+  expected_output: >
+    A status report: "APPLIED via email to {email}", "RECORDED for manual application",
+    or "SKIPPED: already applied". Include job_id and company.
+  agent: applicant

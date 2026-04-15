@@ -1,0 +1,73 @@
+analyze_match_task:
+  description: >
+    Compare the candidate's resume against this job posting:
+
+    Job Title: {job_title}
+    Company: {job_company}
+    Requirements: {job_requirements}
+    Description: {job_description}
+
+    Candidate Resume:
+    {resume_yaml}
+
+    Produce a detailed analysis:
+    1. Matching skills and experiences (strengths)
+    2. Missing or weak areas (gaps)
+    3. Keywords from the JD that should appear in the resume
+    4. Specific bullet points to rewrite or reorder
+    5. ATS optimization recommendations
+  expected_output: >
+    A structured analysis report with sections: Strengths, Gaps, Keywords to Add,
+    Bullet Points to Rewrite (with specific before/after suggestions),
+    and ATS Optimization Tips.
+  agent: resume_analyst
+
+tailor_resume_task:
+  description: >
+    Based on the match analysis from the previous step, rewrite the candidate's
+    resume to be optimized for this specific role:
+
+    Job Title: {job_title}
+    Company: {job_company}
+
+    Original resume (YAML format):
+    {resume_yaml}
+
+    Rules:
+    - Keep all information truthful - do not fabricate experiences
+    - Incorporate relevant keywords naturally
+    - Reorder bullet points to put most relevant ones first
+    - Quantify achievements where possible
+    - Match the language of the resume ({resume_language})
+    - Output the complete resume in the same YAML structure
+
+    Use the write_tailored_resume tool to save the result.
+  expected_output: >
+    The tailored resume saved as a YAML file via the write_tailored_resume tool.
+    Return the file path of the saved resume.
+  agent: resume_writer
+
+write_cover_letter_task:
+  description: >
+    Write a personalized cover letter for this application:
+
+    Job Title: {job_title}
+    Company: {job_company}
+    Job Description: {job_description}
+    Candidate Name: {candidate_name}
+    Candidate Summary: {candidate_summary}
+    Key Matching Points: (from the analysis in previous steps)
+
+    The cover letter should:
+    - Be concise (250-400 words)
+    - Open with a compelling hook
+    - Connect 2-3 specific experiences to job requirements
+    - Show genuine interest in the company
+    - End with a clear call to action
+    - Match the language: {resume_language}
+
+    Use the write_cover_letter tool to save the result.
+  expected_output: >
+    The cover letter saved as a file via the write_cover_letter tool.
+    Return the file path of the saved cover letter.
+  agent: cover_letter_writer

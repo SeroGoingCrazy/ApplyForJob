@@ -1,0 +1,39 @@
+search_jobs_task:
+  description: >
+    Search for jobs matching the following criteria:
+    - Target roles: {target_roles}
+    - Locations: {locations}
+    - Keywords: {keywords}
+    - Platforms: {platforms}
+    - Country: {country}
+
+    For each target role, perform a search using the job_search tool.
+    Combine all results and remove duplicates (same company + similar title).
+    Return all unique job listings found.
+  expected_output: >
+    A complete list of unique job listings with title, company, location, URL,
+    platform, salary (if available), and a brief description for each.
+  agent: job_searcher
+
+analyze_jobs_task:
+  description: >
+    Analyze the job listings found in the previous step against this candidate profile:
+
+    Name: {candidate_name}
+    Summary: {candidate_summary}
+    Skills: {candidate_skills}
+    Experience: {experience_years} years
+
+    For each job:
+    1. Extract key requirements (must-have skills, experience level, education)
+    2. Assess match score (0.0-1.0) based on how well the candidate fits
+    3. Note any gaps between requirements and candidate profile
+
+    Rank jobs by match score (highest first).
+    Only include jobs with match_score >= 0.4.
+  expected_output: >
+    A JSON array of analyzed jobs, each containing:
+    title, company, location, url, platform, salary_range, requirements (list),
+    description (brief), match_score (float 0-1), match_notes (string).
+    Sorted by match_score descending.
+  agent: jd_analyzer

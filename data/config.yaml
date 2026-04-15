@@ -1,0 +1,34 @@
+profile:
+  name: "Your Name"
+  email: "your_email@gmail.com"
+  phone: "+86-13800000000"
+  linkedin: "https://linkedin.com/in/yourprofile"
+  website: ""
+
+preferences:
+  target_roles:
+    - "Backend Engineer"
+    - "Full Stack Developer"
+    - "Python Developer"
+  keywords:
+    - "Python"
+    - "FastAPI"
+    - "microservices"
+  locations:
+    - "Shanghai"
+    - "Remote"
+  salary_min: 30000
+  experience_years: 3
+  platforms:
+    - linkedin
+    - indeed
+  language: "zh+en"  # zh / en / zh+en
+  max_applications_per_run: 10
+  dry_run: true  # true = 只生成简历不投递
+
+email:
+  smtp_server: "smtp.gmail.com"
+  smtp_port: 587
+  sender_email: "${EMAIL_USER}"
+  sender_password: "${EMAIL_PASS}"
+  subject_template: "Application for {job_title} - {name}"
