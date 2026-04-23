@@ -13,6 +13,14 @@ dependencies = [
     "python-docx",
     "jinja2",
     "aiosmtplib",
+    "streamlit>=1.30",
+    "fastapi>=0.115",
+    "uvicorn[standard]>=0.30",
+    "python-multipart",
+    "pymupdf>=1.24",
+    "httpx",
+    "beautifulsoup4",
+    "aiosqlite",
 ]
 
 [project.scripts]
