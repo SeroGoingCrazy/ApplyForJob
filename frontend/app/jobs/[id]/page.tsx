@@ -1,16 +1,14 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { useParams, useSearchParams } from "next/navigation";
+import { useSearchParams } from "next/navigation";
 import Link from "next/link";
 import { api } from "@/lib/api";
 import type { ScrapedJd } from "@/lib/types";
 
 export default function JobDetailPage() {
-  const params = useParams();
   const searchParams = useSearchParams();
 
-  const jobId = params.id as string;
   const jobUrl = searchParams.get("url") || "";
   const jobTitle = searchParams.get("title") || "";
   const jobCompany = searchParams.get("company") || "";
@@ -19,20 +17,27 @@ export default function JobDetailPage() {
   const jobSalary = searchParams.get("salary") || "";
 
   const [jd, setJd] = useState<ScrapedJd | null>(null);
-  const [loading, setLoading] = useState(false);
+  const [loading, setLoading] = useState(!!jobUrl);
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
     if (!jobUrl) return;
-    setLoading(true);
-    setError(null);
+    let cancelled = false;
     api
       .scrapeJd(jobUrl)
-      .then(setJd)
-      .catch((err: unknown) => {
-        setError(err instanceof Error ? err.message : "Failed to scrape JD");
+      .then((data) => {
+        if (!cancelled) setJd(data);
       })
-      .finally(() => setLoading(false));
+      .catch((err: unknown) => {
+        if (!cancelled)
+          setError(err instanceof Error ? err.message : "Failed to scrape JD");
+      })
+      .finally(() => {
+        if (!cancelled) setLoading(false);
+      });
+    return () => {
+      cancelled = true;
+    };
   }, [jobUrl]);
 
   const displayTitle = jd?.title || jobTitle || "Job Detail";

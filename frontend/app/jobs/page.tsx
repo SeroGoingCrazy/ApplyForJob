@@ -5,14 +5,27 @@ import Link from "next/link";
 import { api } from "@/lib/api";
 import type { Job, JobSearchParams } from "@/lib/types";
 
-const PLATFORMS = ["indeed", "linkedin", "google", "glassdoor", "zip_recruiter"];
-const JOB_TYPES = ["", "fulltime", "parttime", "internship", "contract"];
+const DEFAULT_PLATFORMS = ["linkedin", "indeed", "google", "glassdoor", "zip_recruiter"];
+const JOB_TYPES = [
+  { label: "Any", value: "" },
+  { label: "Full Time", value: "fulltime" },
+  { label: "Part Time", value: "parttime" },
+  { label: "Internship", value: "internship" },
+  { label: "Contract", value: "contract" },
+];
+const POSTED_OPTIONS = [
+  { label: "Past 24 hours", value: 24 },
+  { label: "Past 3 days", value: 72 },
+  { label: "Past 7 days", value: 168 },
+  { label: "Past 30 days", value: 720 },
+  { label: "Any time", value: 0 },
+];
 
 export default function JobsPage() {
   const [form, setForm] = useState<JobSearchParams>({
     search_term: "",
     location: "",
-    site_name: ["indeed", "linkedin", "google"],
+    site_name: DEFAULT_PLATFORMS,
     results_wanted: 15,
     job_type: "",
     is_remote: false,
@@ -23,16 +36,9 @@ export default function JobsPage() {
   const [total, setTotal] = useState<number | null>(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [showFilters, setShowFilters] = useState(false);
 
-  const togglePlatform = (p: string) => {
-    const current = form.site_name || [];
-    const next = current.includes(p)
-      ? current.filter((s) => s !== p)
-      : [...current, p];
-    setForm({ ...form, site_name: next });
-  };
-
-  const handleSearch = async (e: React.FormEvent) => {
+  const handleSearch = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (!form.search_term.trim()) return;
 
@@ -42,6 +48,7 @@ export default function JobsPage() {
       const params: JobSearchParams = {
         ...form,
         job_type: form.job_type || undefined,
+        hours_old: form.hours_old || undefined,
       };
       const res = await api.searchJobs(params);
       setJobs(res.jobs);
@@ -71,23 +78,39 @@ export default function JobsPage() {
         onSubmit={handleSearch}
         className="bg-white rounded-xl border border-gray-200 shadow-sm p-6 space-y-4"
       >
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <div className="sm:col-span-2">
+        {/* Primary: search term + location + button */}
+        <div className="flex gap-3 items-end">
+          <div className="flex-[2]">
             <label className="block text-xs font-medium text-gray-600 mb-1">
               Search term
             </label>
-            <input
-              type="text"
-              value={form.search_term}
-              onChange={(e) =>
-                setForm({ ...form, search_term: e.target.value })
-              }
-              placeholder="e.g. Python Backend Engineer"
-              className="w-full rounded-md border border-gray-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-            />
+            <div className="relative">
+              <svg
+                className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth={2}
+                  d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"
+                />
+              </svg>
+              <input
+                type="text"
+                value={form.search_term}
+                onChange={(e) =>
+                  setForm({ ...form, search_term: e.target.value })
+                }
+                placeholder="e.g. Python Backend Engineer"
+                className="w-full rounded-lg border border-gray-300 pl-10 pr-3 py-2.5 text-base focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+              />
+            </div>
           </div>
 
-          <div>
+          <div className="flex-1">
             <label className="block text-xs font-medium text-gray-600 mb-1">
               Location
             </label>
@@ -96,78 +119,103 @@ export default function JobsPage() {
               value={form.location}
               onChange={(e) => setForm({ ...form, location: e.target.value })}
               placeholder="e.g. San Francisco"
-              className="w-full rounded-md border border-gray-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+              className="w-full rounded-lg border border-gray-300 px-3 py-2.5 text-base focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
             />
           </div>
 
-          <div>
-            <label className="block text-xs font-medium text-gray-600 mb-1">
-              Country (Indeed/Glassdoor)
-            </label>
-            <input
-              type="text"
-              value={form.country_indeed}
-              onChange={(e) =>
-                setForm({ ...form, country_indeed: e.target.value })
-              }
-              placeholder="usa"
-              className="w-full rounded-md border border-gray-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+          <button
+            type="submit"
+            disabled={loading}
+            className="px-6 py-2.5 rounded-lg text-sm font-medium bg-blue-600 text-white hover:bg-blue-700 disabled:bg-blue-400 disabled:cursor-wait transition-colors shrink-0"
+          >
+            {loading ? "Searching..." : "Search"}
+          </button>
+        </div>
+
+        {/* Toggle for advanced filters */}
+        <button
+          type="button"
+          onClick={() => setShowFilters((v) => !v)}
+          className="flex items-center gap-1.5 text-xs font-medium text-gray-500 hover:text-gray-700 transition-colors"
+        >
+          <svg
+            className={`w-3.5 h-3.5 transition-transform ${showFilters ? "rotate-90" : ""}`}
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+          >
+            <path
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              strokeWidth={2}
+              d="M9 5l7 7-7 7"
             />
-          </div>
+          </svg>
+          {showFilters ? "Hide filters" : "More filters"}
+        </button>
 
-          <div>
-            <label className="block text-xs font-medium text-gray-600 mb-1">
-              Job type
-            </label>
-            <select
-              value={form.job_type || ""}
-              onChange={(e) => setForm({ ...form, job_type: e.target.value })}
-              className="w-full rounded-md border border-gray-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-            >
-              {JOB_TYPES.map((jt) => (
-                <option key={jt} value={jt}>
-                  {jt || "Any"}
-                </option>
-              ))}
-            </select>
-          </div>
+        {/* Advanced filters (collapsed by default) */}
+        {showFilters && (
+          <div className="space-y-4 pt-2 border-t border-gray-100">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <div>
+                <label className="block text-xs font-medium text-gray-600 mb-1">
+                  Job type
+                </label>
+                <select
+                  value={form.job_type || ""}
+                  onChange={(e) =>
+                    setForm({ ...form, job_type: e.target.value })
+                  }
+                  className="w-full rounded-md border border-gray-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                >
+                  {JOB_TYPES.map((jt) => (
+                    <option key={jt.value} value={jt.value}>
+                      {jt.label}
+                    </option>
+                  ))}
+                </select>
+              </div>
 
-          <div>
-            <label className="block text-xs font-medium text-gray-600 mb-1">
-              Results per platform
-            </label>
-            <input
-              type="number"
-              min={1}
-              max={100}
-              value={form.results_wanted}
-              onChange={(e) =>
-                setForm({ ...form, results_wanted: Number(e.target.value) })
-              }
-              className="w-full rounded-md border border-gray-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-            />
-          </div>
+              <div>
+                <label className="block text-xs font-medium text-gray-600 mb-1">
+                  Posted within
+                </label>
+                <select
+                  value={form.hours_old ?? 72}
+                  onChange={(e) =>
+                    setForm({ ...form, hours_old: Number(e.target.value) })
+                  }
+                  className="w-full rounded-md border border-gray-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                >
+                  {POSTED_OPTIONS.map((opt) => (
+                    <option key={opt.value} value={opt.value}>
+                      {opt.label}
+                    </option>
+                  ))}
+                </select>
+              </div>
 
-          <div>
-            <label className="block text-xs font-medium text-gray-600 mb-1">
-              Posted within (hours)
-            </label>
-            <input
-              type="number"
-              min={1}
-              value={form.hours_old ?? ""}
-              onChange={(e) =>
-                setForm({
-                  ...form,
-                  hours_old: e.target.value ? Number(e.target.value) : undefined,
-                })
-              }
-              placeholder="72"
-              className="w-full rounded-md border border-gray-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-            />
-          </div>
+              <div>
+                <label className="block text-xs font-medium text-gray-600 mb-1">
+                  Results per platform
+                </label>
+                <input
+                  type="number"
+                  min={1}
+                  max={100}
+                  value={form.results_wanted}
+                  onChange={(e) =>
+                    setForm({
+                      ...form,
+                      results_wanted: Number(e.target.value),
+                    })
+                  }
+                  className="w-full rounded-md border border-gray-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                />
+              </div>
+            </div>
 
-          <div className="flex items-end">
             <label className="flex items-center gap-2 text-sm text-gray-700 cursor-pointer">
               <input
                 type="checkbox"
@@ -180,43 +228,7 @@ export default function JobsPage() {
               Remote only
             </label>
           </div>
-        </div>
-
-        {/* Platforms */}
-        <div>
-          <label className="block text-xs font-medium text-gray-600 mb-2">
-            Platforms
-          </label>
-          <div className="flex flex-wrap gap-2">
-            {PLATFORMS.map((p) => {
-              const active = form.site_name?.includes(p);
-              return (
-                <button
-                  key={p}
-                  type="button"
-                  onClick={() => togglePlatform(p)}
-                  className={`px-3 py-1 rounded-full text-xs font-medium border transition-colors ${
-                    active
-                      ? "bg-blue-50 border-blue-300 text-blue-700"
-                      : "bg-white border-gray-200 text-gray-500 hover:border-gray-300"
-                  }`}
-                >
-                  {p}
-                </button>
-              );
-            })}
-          </div>
-        </div>
-
-        <div className="flex justify-end">
-          <button
-            type="submit"
-            disabled={loading || !form.search_term.trim()}
-            className="px-5 py-2 rounded-md text-sm font-medium bg-blue-600 text-white hover:bg-blue-700 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
-          >
-            {loading ? "Searching..." : "Search Jobs"}
-          </button>
-        </div>
+        )}
       </form>
 
       {/* Error */}

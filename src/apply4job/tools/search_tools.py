@@ -11,7 +11,7 @@ class JobSearchInput(BaseModel):
     location: str = Field(default="", description="Job location, e.g. 'Shanghai' or 'Remote'")
     site_name: list[str] = Field(
         default=["indeed", "linkedin", "google"],
-        description="Platforms to search: indeed, linkedin, glassdoor, zip_recruiter, google, bayt, naukri",
+        description="Platforms to search: linkedin, indeed, google, glassdoor, zip_recruiter, bayt, naukri, bdjobs",
     )
     results_wanted: int = Field(default=15, description="Number of results per platform (1-100)")
     job_type: Optional[str] = Field(default=None, description="fulltime, parttime, internship, contract")
