@@ -35,6 +35,42 @@ export interface Application {
   notes: string;
 }
 
+export interface Job {
+  job_id: string;
+  title: string;
+  company: string;
+  location: string;
+  url: string;
+  platform: string;
+  salary_range: string;
+  job_type: string;
+  is_remote: boolean;
+  date_posted: string;
+  description: string;
+}
+
+export interface JobSearchParams {
+  search_term: string;
+  location?: string;
+  site_name?: string[];
+  results_wanted?: number;
+  job_type?: string;
+  is_remote?: boolean;
+  hours_old?: number;
+  country_indeed?: string;
+}
+
+export interface JobSearchResponse {
+  total: number;
+  jobs: Job[];
+}
+
+export interface ScrapedJd {
+  title: string;
+  company: string;
+  description: string;
+}
+
 export interface ApplicationStats {
   total: number;
   applied?: number;

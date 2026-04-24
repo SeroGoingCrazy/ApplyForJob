@@ -146,19 +146,19 @@ Apply4Job/
 - [x] 构建 Dashboard 页面 + Applications 页面 (表格 + 状态下拉)
 - **验证**: `curl localhost:8000/api/v1/resume/en` 返回 JSON; 前端看板渲染正常
 
-### Phase 2: PDF 简历上传
-- [ ] 创建 `backend/services/pdf_parser.py` (PyMuPDF + LLM 解析)
-- [ ] 创建 `POST /resume/upload` 接口
-- [ ] 构建 `frontend/app/resume/page.tsx` 拖拽上传 (`react-dropzone`)
-- [ ] 简历预览组件 + 手动修正表单
-- [ ] `GET /resume/{lang}/pdf` 下载接口
+### Phase 2: PDF 简历上传 ✅
+- [x] 创建 `backend/services/pdf_parser.py` (PyMuPDF + LLM 解析)
+- [x] 创建 `POST /resume/upload` 接口
+- [x] 构建 `frontend/app/resume/page.tsx` 拖拽上传 (`react-dropzone`)
+- [x] 简历预览组件 + 手动修正表单
+- [x] `GET /resume/{lang}/pdf` 下载接口
 - **验证**: 上传测试 PDF → YAML 结构与原简历一致
 
-### Phase 3: 岗位搜索 + JD 爬取
-- [ ] 创建 `backend/routers/jobs.py` — 直接调用 `JobSearchTool._run()`, 解析文本 → `Job` 对象
-- [ ] 创建 `backend/services/jd_scraper.py`
-- [ ] 构建 `frontend/app/jobs/page.tsx` (搜索表单 + 结果网格)
-- [ ] 构建 `frontend/app/jobs/[id]/page.tsx` (JD 详情)
+### Phase 3: 岗位搜索 + JD 爬取 ✅
+- [x] 创建 `backend/routers/jobs.py` — 直接调用 `jobspy.scrape_jobs()`, 返回结构化 `Job` 对象
+- [x] 创建 `backend/services/jd_scraper.py`
+- [x] 构建 `frontend/app/jobs/page.tsx` (搜索表单 + 结果网格)
+- [x] 构建 `frontend/app/jobs/[id]/page.tsx` (JD 详情)
 - **验证**: 搜索 "Python Engineer, San Francisco" → 结果渲染; 点击岗位 → JD 爬取展示
 
 ### Phase 4: LLM 简历优化建议

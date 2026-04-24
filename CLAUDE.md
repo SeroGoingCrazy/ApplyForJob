@@ -9,7 +9,9 @@
 ### 当前状态
 - ✅ Phase 0: 现有 CLI + CrewAI 多 Agent 流水线已完成 (端到端 dry_run 测试通过)
 - ✅ Phase 1: 基础搭建 (FastAPI 后端 + Next.js 前端脚手架) — 完成
-- 🔄 Phase 2: PDF 简历上传 — 待开始
+- ✅ Phase 2: PDF 简历上传 — 完成
+- ✅ Phase 3: 岗位搜索 + JD 爬取 — 完成
+- 🔄 Phase 4: LLM 简历优化建议 — 待开始
 
 ## 原有功能 (CLI 模式)
 基于 CrewAI Flow 的多 Agent 自动化求职系统，涵盖岗位搜索、简历优化、自动投递三大功能。

@@ -22,11 +22,22 @@ def render_to_html(yaml_path: Path, template_name: str = "resume.html") -> str:
 
 
 def render_to_pdf(yaml_path: Path, output_path: Path, template_name: str = "resume.html") -> Path:
-    """Render resume YAML to PDF via WeasyPrint."""
-    from weasyprint import HTML
+    """Render resume YAML to PDF via PyMuPDF Story (HTML → PDF)."""
+    import fitz  # pymupdf
 
     html_content = render_to_html(yaml_path, template_name)
-    HTML(string=html_content).write_pdf(str(output_path))
+    story = fitz.Story(html=html_content)
+    writer = fitz.DocumentWriter(str(output_path))
+    mediabox = fitz.paper_rect("letter")
+    where = mediabox + (50, 40, -50, -40)  # ~0.7in L/R, ~0.55in T/B
+    while True:
+        device = writer.begin_page(mediabox)
+        more, _ = story.place(where)
+        story.draw(device)
+        writer.end_page()
+        if not more:
+            break
+    writer.close()
     return output_path
 
 
