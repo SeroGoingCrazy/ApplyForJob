@@ -79,6 +79,20 @@ export interface ScrapedJd {
   description: string;
 }
 
+export interface SuggestionRewrite {
+  section: string;
+  before: string;
+  after: string;
+}
+
+export interface Suggestions {
+  strengths: string[];
+  gaps: string[];
+  keywords: string[];
+  rewrites: SuggestionRewrite[];
+  ats_tips: string[];
+}
+
 export interface ApplicationStats {
   total: number;
   applied?: number;

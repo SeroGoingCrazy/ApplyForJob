@@ -6,6 +6,7 @@ import type {
   ReorderItem,
   Resume,
   ScrapedJd,
+  Suggestions,
 } from "./types";
 
 const API_BASE = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000";
@@ -65,6 +66,17 @@ export const api = {
 
   searchJobs: (params: JobSearchParams) =>
     request<JobSearchResponse>("/api/v1/jobs/search", {
+      method: "POST",
+      body: JSON.stringify(params),
+    }),
+
+  generateSuggestions: (params: {
+    job_title: string;
+    job_company?: string;
+    job_description: string;
+    resume_language?: string;
+  }) =>
+    request<Suggestions>("/api/v1/suggestions/generate", {
       method: "POST",
       body: JSON.stringify(params),
     }),

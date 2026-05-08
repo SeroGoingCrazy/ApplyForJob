@@ -1,6 +1,7 @@
 """Parse PDF resume into structured Resume model using PyMuPDF + LLM."""
 
 import json
+import os
 
 import fitz  # pymupdf
 from openai import OpenAI
@@ -62,9 +63,17 @@ def parse_pdf_to_resume(pdf_bytes: bytes) -> Resume:
         raise ValueError("Could not extract any text from the PDF.")
 
     load_env()
-    client = OpenAI()
+    model = get_model()
+    if model.startswith("deepseek/"):
+        client = OpenAI(
+            api_key=os.getenv("DEEPSEEK_API_KEY"),
+            base_url="https://api.deepseek.com",
+        )
+        model = model.split("/", 1)[1]
+    else:
+        client = OpenAI()
     resp = client.chat.completions.create(
-        model=get_model(),
+        model=model,
         messages=[
             {"role": "system", "content": SYSTEM_PROMPT},
             {"role": "user", "content": raw_text},

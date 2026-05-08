@@ -63,6 +63,8 @@ def search_jobs(req: JobSearchRequest):
         "results_wanted": req.results_wanted,
         "country_indeed": req.country_indeed,
         "verbose": 0,
+        "linkedin_fetch_description": True,
+        "description_format": "markdown",
     }
     if req.location:
         kwargs["location"] = req.location

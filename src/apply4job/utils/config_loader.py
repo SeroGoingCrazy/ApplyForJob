@@ -33,9 +33,9 @@ def load_config() -> dict:
 
 
 def get_model() -> str:
-    """Get the LLM model name from config, default gpt-4o-mini."""
+    """Get the LLM model name from config (LiteLLM format, e.g. 'deepseek/deepseek-chat')."""
     config = load_config()
-    return config.get("preferences", {}).get("model", "gpt-4o-mini")
+    return config.get("preferences", {}).get("model", "deepseek/deepseek-chat")
 
 
 def load_resume(language: str = "zh") -> Resume:

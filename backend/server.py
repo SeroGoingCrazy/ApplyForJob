@@ -8,7 +8,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from apply4job.utils.config_loader import load_env
 
 from backend.db.connection import init_db
-from backend.routers import applications, jobs, resume
+from backend.routers import applications, jobs, resume, suggestions
 
 load_env()
 
@@ -32,6 +32,7 @@ app.add_middleware(
 app.include_router(resume.router, prefix="/api/v1/resume", tags=["resume"])
 app.include_router(jobs.router, prefix="/api/v1/jobs", tags=["jobs"])
 app.include_router(applications.router, prefix="/api/v1/applications", tags=["applications"])
+app.include_router(suggestions.router, prefix="/api/v1/suggestions", tags=["suggestions"])
 
 
 @app.get("/api/health")

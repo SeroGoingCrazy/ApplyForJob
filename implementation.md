@@ -162,10 +162,10 @@ Apply4Job/
 - **验证**: 搜索 "Python Engineer, San Francisco" → 结果渲染; 点击岗位 → JD 爬取展示
 
 ### Phase 4: LLM 简历优化建议
-- [ ] 创建 `backend/services/suggestion_engine.py` — 提取 `analyze_match_task` 提示词, 直接调 LLM
-- [ ] 创建 `POST /suggestions/generate` 接口
-- [ ] 构建 `SuggestionPanel` 组件 (可折叠: 优势/差距/关键词/改写建议)
-- [ ] JD 与简历并排对比，高亮差距
+- [x] 创建 `backend/services/suggestion_engine.py` — 提取 `analyze_match_task` 提示词, 直接调 LLM
+- [x] 创建 `POST /suggestions/generate` 接口
+- [x] 构建 `SuggestionPanel` 组件 (可折叠: 优势/差距/关键词/改写建议)
+- [x] JD 与简历并排对比，高亮差距
 - **验证**: 点击"获取建议" → 结构化建议正确渲染
 
 ### Phase 5: 投递追踪看板 ✅

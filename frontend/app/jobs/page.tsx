@@ -1,9 +1,41 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { api } from "@/lib/api";
 import type { Job, JobSearchParams } from "@/lib/types";
+
+const CACHE_KEY = "jobs-search-cache";
+
+type CacheEntry = {
+  paramsKey: string;
+  form: JobSearchParams;
+  jobs: Job[];
+  total: number;
+};
+
+function readCache(): CacheEntry | null {
+  if (typeof window === "undefined") return null;
+  const raw = sessionStorage.getItem(CACHE_KEY);
+  if (!raw) return null;
+  try {
+    return JSON.parse(raw) as CacheEntry;
+  } catch {
+    return null;
+  }
+}
+
+function writeCache(entry: CacheEntry) {
+  sessionStorage.setItem(CACHE_KEY, JSON.stringify(entry));
+}
+
+function formatSalary(s: string): string {
+  if (!s) return s;
+  return s.replace(/\d+(\.\d+)?/g, (n) => {
+    const v = Number(n);
+    return v >= 1000 ? `$${Math.round(v / 1000)}k` : `$${v}`;
+  });
+}
 
 const DEFAULT_PLATFORMS = ["linkedin", "indeed", "google", "glassdoor", "zip_recruiter"];
 const JOB_TYPES = [
@@ -38,21 +70,41 @@ export default function JobsPage() {
   const [error, setError] = useState<string | null>(null);
   const [showFilters, setShowFilters] = useState(false);
 
+  useEffect(() => {
+    const cached = readCache();
+    if (cached) {
+      setForm(cached.form);
+      setJobs(cached.jobs);
+      setTotal(cached.total);
+    }
+  }, []);
+
   const handleSearch = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (!form.search_term.trim()) return;
 
+    const params: JobSearchParams = {
+      ...form,
+      job_type: form.job_type || undefined,
+      hours_old: form.hours_old || undefined,
+    };
+    const paramsKey = JSON.stringify(params);
+
+    const cached = readCache();
+    if (cached && cached.paramsKey === paramsKey) {
+      setJobs(cached.jobs);
+      setTotal(cached.total);
+      setError(null);
+      return;
+    }
+
     setLoading(true);
     setError(null);
     try {
-      const params: JobSearchParams = {
-        ...form,
-        job_type: form.job_type || undefined,
-        hours_old: form.hours_old || undefined,
-      };
       const res = await api.searchJobs(params);
       setJobs(res.jobs);
       setTotal(res.total);
+      writeCache({ paramsKey, form, jobs: res.jobs, total: res.total });
     } catch (err: unknown) {
       setError(err instanceof Error ? err.message : "Search failed");
       setJobs([]);
@@ -304,7 +356,7 @@ function JobCard({ job }: { job: Job }) {
 
       <div className="flex flex-wrap gap-x-3 gap-y-1 mt-2 text-xs text-gray-500">
         {job.location && <span>{job.location}</span>}
-        {job.salary_range && <span>{job.salary_range}</span>}
+        {job.salary_range && <span>{formatSalary(job.salary_range)}</span>}
         {job.is_remote && (
           <span className="text-green-600 font-medium">Remote</span>
         )}
