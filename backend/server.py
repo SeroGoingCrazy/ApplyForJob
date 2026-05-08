@@ -1,15 +1,25 @@
 """FastAPI application entry point."""
 
+from contextlib import asynccontextmanager
+
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from apply4job.utils.config_loader import load_env
 
+from backend.db.connection import init_db
 from backend.routers import applications, jobs, resume
 
 load_env()
 
-app = FastAPI(title="Apply4Job API", version="0.1.0")
+
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    init_db()
+    yield
+
+
+app = FastAPI(title="Apply4Job API", version="0.1.0", lifespan=lifespan)
 
 app.add_middleware(
     CORSMiddleware,

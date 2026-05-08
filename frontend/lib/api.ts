@@ -3,6 +3,7 @@ import type {
   ApplicationStats,
   JobSearchParams,
   JobSearchResponse,
+  ReorderItem,
   Resume,
   ScrapedJd,
 } from "./types";
@@ -36,8 +37,11 @@ export const api = {
   createApplication: (data: Omit<Application, "applied_at" | "status">) =>
     request<{ message: string }>("/api/v1/applications", { method: "POST", body: JSON.stringify(data) }),
 
-  updateApplication: (jobId: string, data: { status?: string; notes?: string }) =>
+  updateApplication: (jobId: string, data: { status?: string; notes?: string; board_order?: number }) =>
     request<{ message: string }>(`/api/v1/applications/${jobId}`, { method: "PATCH", body: JSON.stringify(data) }),
+
+  reorderApplications: (updates: ReorderItem[]) =>
+    request<{ message: string }>("/api/v1/applications/reorder", { method: "PATCH", body: JSON.stringify(updates) }),
 
   deleteApplication: (jobId: string) =>
     request<{ message: string }>(`/api/v1/applications/${jobId}`, { method: "DELETE" }),

@@ -33,6 +33,14 @@ export interface Application {
   resume_path: string;
   cover_letter_path: string;
   notes: string;
+  board_order: number;
+  updated_at: string;
+}
+
+export interface ReorderItem {
+  job_id: string;
+  status: string;
+  board_order: number;
 }
 
 export interface Job {

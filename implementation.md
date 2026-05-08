@@ -168,11 +168,14 @@ Apply4Job/
 - [ ] JD 与简历并排对比，高亮差距
 - **验证**: 点击"获取建议" → 结构化建议正确渲染
 
-### Phase 5: 投递追踪看板
-- [ ] 增强 `/applications` 为看板视图 (`@hello-pangea/dnd`)
-- [ ] 拖拽状态切换 (Applied → Interview → Offer / Rejected)
-- [ ] 内联编辑备注
-- [ ] 对接 `PATCH /applications/{job_id}`
+### Phase 5: 投递追踪看板 ✅
+- [x] 数据库重构: migration 系统 + `jobs` 表 + `applications` 扩展 (`board_order`, `updated_at`)
+- [x] FastAPI Depends 连接管理 + 启动时自动 migration
+- [x] 增强 `/applications` 为看板视图 (`@hello-pangea/dnd`)
+- [x] 拖拽状态切换 (Applied → Interview → Offer / Rejected)
+- [x] 内联编辑备注
+- [x] 对接 `PATCH /applications/{job_id}` + `PATCH /applications/reorder`
+- [x] Board/Table 视图切换 (localStorage 持久化)
 - **验证**: 拖拽卡片 → DB 状态更新
 
 ### Phase 6: CopilotKit 集成

@@ -46,6 +46,7 @@ class ScrapeJdResponse(BaseModel):
     title: str
     company: str
     description: str
+    blocked: bool = False
 
 
 # ── Endpoints ───────────────────────────────────────────
